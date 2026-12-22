@@ -17,7 +17,7 @@ import androidx.core.app.ActivityCompat
 
 class MainActivity : Activity() {
 
-    private val appUrl = "https://script.google.com/macros/s/GANTI_ID_DEPLOY/exec?app=apk"
+    private val appUrl = "https://script.google.com/macros/s/AKfycbwCZqgGII-1yv0NtDT-j1qsqQQj0irbyT_b78tfOFfElYb3Av4KDof7qqb4NgZcbXHoIQ/exec?app=apk"
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private val FILE_CHOOSER_REQ = 200
@@ -26,7 +26,6 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Minta izin lokasi GPS saat pertama kali APK dibuka
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(
                 this,
@@ -43,7 +42,7 @@ class MainActivity : Activity() {
 
         webView.settings.apply {
             javaScriptEnabled = true
-            domStorageEnabled = true // Menyimpan pilihan GTK/Siswa & Device_ID_HP
+            domStorageEnabled = true
             setGeolocationEnabled(true)
             databaseEnabled = true
             allowFileAccess = true
@@ -61,7 +60,6 @@ class MainActivity : Activity() {
                 callback.invoke(origin, true, false)
             }
 
-            // Mendukung upload foto surat izin/sakit/DL dari HP
             override fun onShowFileChooser(
                 webView: WebView?,
                 callback: ValueCallback<Array<Uri>>?,
